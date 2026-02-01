@@ -1,0 +1,238 @@
+:root {
+    --bg-color: #1a1a2e;
+    --accent-color: #0f3460;
+    --text-color: #e94560;
+    --snake-color: #00ff88;
+    --snake-shadow: 0 0 10px #00ff88;
+    --food-color: #ff0055;
+    --food-shadow: 0 0 15px #ff0055;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #fff;
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.header {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+}
+
+.scores {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.score-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(5px);
+    padding: 10px 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.score-box .label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4px;
+}
+
+.score-box span[id] {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--snake-color);
+    text-shadow: 0 0 5px var(--snake-shadow);
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.game-board-wrapper {
+    position: relative;
+    padding: 4px;
+    /* Space for the border */
+    border-radius: 6px;
+    background: #1a1a2e;
+    /* Fallback */
+    z-index: 1;
+}
+
+.game-board-wrapper::before,
+.game-board-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: conic-gradient(from var(--angle), #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    z-index: -1;
+    border-radius: 6px;
+    animation: rotate-angle 3s linear infinite;
+}
+
+.game-board-wrapper::before {
+    filter: blur(10px);
+    /* Glow effect */
+    opacity: 0.7;
+}
+
+@keyframes rotate-angle {
+    to {
+        --angle: 360deg;
+    }
+}
+
+@keyframes rainbow-border {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+canvas {
+    background-color: #16213e;
+    display: block;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    border-radius: 2px;
+}
+
+/* Modals */
+.hidden {
+    display: none !important;
+}
+
+#game-over-screen,
+#start-screen,
+#pause-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 46, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.modal {
+    text-align: center;
+    animation: fadeIn 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal h2 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.modal p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+button {
+    background: var(--snake-color);
+    color: #1a1a2e;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 0 15px var(--snake-shadow);
+    min-width: 180px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--snake-shadow);
+    background: #fff;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 2px solid var(--snake-color);
+    color: var(--snake-color);
+    box-shadow: none;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    padding: 10px 25px;
+}
+
+.secondary-btn:hover {
+    background: rgba(0, 255, 136, 0.1);
+    box-shadow: 0 0 10px var(--snake-shadow);
+    transform: scale(1.05);
+}
+
+.controls-hint {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

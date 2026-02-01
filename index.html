@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1 class="title">NEON SNAKE</h1>
+            <div class="scores">
+                <div class="score-box">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="label">HIGH SCORE</span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-board-wrapper">
+            <canvas id="game-board" width="400" height="400"></canvas>
+
+            <div id="game-over-screen" class="hidden">
+                <div class="modal">
+                    <h2>GAME OVER</h2>
+                    <p>Score: <span id="final-score">0</span></p>
+                    <button id="restart-btn">PLAY AGAIN</button>
+                </div>
+            </div>
+
+            <div id="pause-screen" class="hidden">
+                <div class="modal">
+                    <h2>PAUSED</h2>
+                    <p>Press Space to Resume</p>
+                </div>
+            </div>
+
+            <div id="start-screen">
+                <div class="modal">
+                    <h2>READY?</h2>
+                    <p>Use Arrow Keys or Swipe</p>
+                    <button id="start-btn">START GAME</button>
+                    <button id="sound-btn" class="secondary-btn">SOUND: ON</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-hint">Use Arrow Keys to Move</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
